@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost, Noto_Sans_Bengali } from "next/font/google";
+import { PersonJsonLd } from "@/components/portfolio/person-json-ld";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/lib/language";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -26,18 +28,60 @@ const bengali = Noto_Sans_Bengali({
 });
 
 export const metadata: Metadata = {
-  title: "Mst. Priya Rejowna Alam — Diploma in Midwifery",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Priya Rejowna Alam | Mst. Priya Rejowna Alam — Midwifery Portfolio",
+    template: "%s | Priya Rejowna Alam",
+  },
   description:
-    "Portfolio of Mst. Priya Rejowna Alam, a Diploma in Midwifery student at Manikganj Nursing College.",
-  authors: [{ name: "Mst. Priya Rejowna Alam" }],
+    "Official portfolio of Mst. Priya Rejowna Alam (মোছাঃ প্রিয়া রেজওয়ানা আলম) — Diploma in Midwifery student at Manikganj Nursing College, Dinajpur, Bangladesh. CV, education, internship, and contact.",
+  keywords: [
+    "Priya Rejowna Alam",
+    "Mst. Priya Rejowna Alam",
+    "প্রিয়া রেজওয়ানা আলম",
+    "মোছাঃ প্রিয়া রেজওয়ানা আলম",
+    "Diploma in Midwifery",
+    "Manikganj Nursing College",
+    "midwife Bangladesh",
+    "Dinajpur",
+  ],
+  authors: [{ name: "Mst. Priya Rejowna Alam", url: SITE_URL }],
+  creator: "Mst. Priya Rejowna Alam",
+  publisher: "Mst. Priya Rejowna Alam",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
   openGraph: {
-    title: "Mst. Priya Rejowna Alam — Diploma in Midwifery",
-    description:
-      "Curriculum vitae of Mst. Priya Rejowna Alam, Manikganj Nursing College, Dinajpur.",
     type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: "Priya Rejowna Alam Portfolio",
+    title: "Priya Rejowna Alam — Diploma in Midwifery Portfolio",
+    description:
+      "Portfolio and CV of Mst. Priya Rejowna Alam (প্রিয়া রেজওয়ানা আলম), Manikganj Nursing College, Dinajpur.",
+    images: [
+      {
+        url: "/priya-cartoon-portrait.jpg",
+        width: 1024,
+        height: 1024,
+        alt: "Mst. Priya Rejowna Alam — Diploma in Midwifery",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
+    title: "Priya Rejowna Alam — Diploma in Midwifery Portfolio",
+    description:
+      "Portfolio of Mst. Priya Rejowna Alam, midwifery student at Manikganj Nursing College.",
+    images: ["/priya-cartoon-portrait.jpg"],
   },
 };
 
@@ -49,6 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${body.variable} ${bengali.variable} antialiased`}
     >
       <body className="min-h-screen">
+        <PersonJsonLd />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
