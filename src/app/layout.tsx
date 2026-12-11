@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   verification: {
-    google: "UsQd-3dzO2rSvHeC2GVRmRzxusmQ4fyDhfiDOcY2gNE",
+    google: "rKnkSg2KU40Y3cAvNIN3MDnnO7WMO2ISFmngvFBXQ6o",
   },
   robots: {
     index: true,
