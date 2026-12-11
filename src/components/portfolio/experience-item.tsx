@@ -5,9 +5,10 @@ import { cn } from "@/lib/utils";
 type ExperienceItemProps = {
   job: Experience;
   index: number;
+  isFirst?: boolean;
 };
 
-export function ExperienceItem({ job, index }: ExperienceItemProps) {
+export function ExperienceItem({ job, index, isFirst = false }: ExperienceItemProps) {
   const isEven = index % 2 === 0;
 
   return (
@@ -19,8 +20,9 @@ export function ExperienceItem({ job, index }: ExperienceItemProps) {
     >
       <span
         className={cn(
-          "absolute top-2 left-0 h-[15px] w-[15px] rounded-full border-2 border-primary bg-background md:left-auto",
+          "absolute top-2 left-0 h-[15px] w-[15px] rounded-full border-2 border-primary md:left-auto",
           isEven ? "md:-right-[8px]" : "md:-left-[8px]",
+          isFirst ? "bg-transparent" : "bg-background",
         )}
       />
       <p className="text-xs font-semibold tracking-widest text-primary uppercase">

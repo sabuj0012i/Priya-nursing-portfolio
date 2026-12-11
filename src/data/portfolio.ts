@@ -24,7 +24,7 @@ export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "Commitment", href: "#commitment" },
+  { label: "Experience", href: "#experience" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -77,22 +77,16 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    period: "Quality",
-    role: "Steady and well-mannered",
-    place: "Any workplace",
-    desc: "Well-mannered, and able to work 10–12 hours at a stretch wherever the role requires.",
+    period: "1 Month",
+    role: "Clinical Work Experience",
+    place: "Sajeda Clinic & Amrin Diagnostic Center",
+    desc: "Worked for 1 month in a clinic and diagnostic center environment, supporting day-to-day clinical and patient-care duties.",
   },
   {
-    period: "Commitment",
-    role: "Hard work",
-    place: "Every task",
-    desc: "Committed to doing hard work and giving full attention to the responsibility at hand.",
-  },
-  {
-    period: "Commitment",
-    role: "Challenge and leadership",
-    place: "With people",
-    desc: "Committed to taking challenging work, and bringing good leadership when working with others.",
+    period: "6 Months",
+    role: "Internship",
+    place: "Manikganj Medical College Hospital, Manikganj",
+    desc: "Completed a 6-month clinical internship, gaining hands-on experience in patient care and midwifery practice in a hospital setting.",
   },
 ];
 
