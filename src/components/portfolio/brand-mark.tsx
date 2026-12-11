@@ -1,4 +1,6 @@
-import { profile } from "@/data/portfolio";
+"use client";
+
+import { useLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 
 type BrandMarkProps = {
@@ -6,9 +8,11 @@ type BrandMarkProps = {
 };
 
 export function BrandMark({ className }: BrandMarkProps) {
+  const { t } = useLanguage();
+
   return (
     <span className={cn("font-display font-semibold", className)}>
-      {profile.firstName} <span className="text-primary">{profile.highlightName}</span>
+      {t.firstName} <span className="text-primary">{t.highlightName}</span>
     </span>
   );
 }

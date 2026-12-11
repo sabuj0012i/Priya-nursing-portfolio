@@ -1,8 +1,8 @@
-import type { Skill } from "@/data/portfolio";
+import type { SkillItem } from "@/data/translations";
 import { Reveal } from "@/components/portfolio/reveal";
 
 type SkillCardProps = {
-  skill: Skill;
+  skill: SkillItem;
   delayMs: number;
 };
 
