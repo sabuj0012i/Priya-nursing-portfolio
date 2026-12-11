@@ -44,7 +44,7 @@ export const skills: Skill[] = [
   {
     icon: GraduationCap,
     title: "Midwifery Studies",
-    desc: "Diploma in Midwifery at Manikganj Nursing College, with the final exam year in 2025.",
+    desc: "Diploma in Midwifery at Manikganj Nursing College — third year CGPA 3.93, license passed in 2026.",
   },
   {
     icon: HandHeart,
@@ -96,12 +96,25 @@ export const experience: Experience[] = [
   },
 ];
 
+export type YearResult = {
+  year: string;
+  label: string;
+  gpa: string;
+  scale: string;
+};
+
 export type Education = {
   icon: LucideIcon;
   title: string;
   place: string;
   period: string;
-  lines: string[];
+  board?: string;
+  group?: string;
+  result?: string;
+  scale?: string;
+  featured?: boolean;
+  yearResults?: YearResult[];
+  note?: string;
 };
 
 export const education: Education[] = [
@@ -110,32 +123,41 @@ export const education: Education[] = [
     title: "Diploma in Midwifery",
     place: "Manikganj Nursing College, Manikganj",
     period: "Exam year 2025",
-    lines: [
-      "Third year: Not published yet",
-      "Second year: CGPA 4.00 (out of 4.00)",
-      "First year: CGPA 3.75 (out of 4.00)",
+    board: "Bangladesh Nursing and Midwifery Council",
+    featured: true,
+    yearResults: [
+      { year: "1st", label: "First Year", gpa: "3.75", scale: "4.00" },
+      { year: "2nd", label: "Second Year", gpa: "4.00", scale: "4.00" },
+      { year: "3rd", label: "Third Year", gpa: "3.93", scale: "4.00" },
     ],
+    note: "Comprehensive / License — Passed (2026) · BNMC Reg. No. 11735",
   },
   {
     icon: BookOpen,
     title: "Higher Secondary Certificate (H.S.C)",
     place: "Saidpur Adarsha Girl's School & College",
     period: "2021",
-    lines: ["Dinajpur Board · Science", "GPA 4.83 (out of 5.00)"],
+    board: "Dinajpur Board",
+    group: "Science",
+    result: "4.83",
+    scale: "5.00",
   },
   {
     icon: BadgeCheck,
     title: "Secondary School Certificate (S.S.C)",
     place: "Nawkhair Ideal High School",
     period: "2019",
-    lines: ["Dinajpur Board · Science", "GPA 3.83 (out of 5.00)"],
+    board: "Dinajpur Board",
+    group: "Science",
+    result: "3.83",
+    scale: "5.00",
   },
 ];
 
 export const stats = [
+  { value: "3.93", label: "Third Year CGPA" },
   { value: "4.00", label: "Second Year CGPA" },
   { value: "4.83", label: "HSC GPA" },
-  { value: "3.83", label: "SSC GPA" },
 ] as const;
 
 export const contactItems = [

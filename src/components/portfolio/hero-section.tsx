@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CtaButton } from "@/components/portfolio/cta-button";
 import { Reveal } from "@/components/portfolio/reveal";
 import { SocialLinks } from "@/components/portfolio/social-links";
@@ -30,13 +31,18 @@ export function HeroSection() {
         </Reveal>
         <Reveal delayMs={150} className="relative mx-auto w-full max-w-sm">
           <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-primary/25 to-transparent" />
-          <div className="relative flex aspect-square w-full items-center justify-center rounded-[2rem] bg-accent shadow-xl">
-            <p className="font-display text-7xl font-semibold text-primary">PRA</p>
-          </div>
+          <Image
+            src="/priya-cartoon-portrait.jpg"
+            alt={`${profile.fullName}, midwifery student`}
+            width={1024}
+            height={1024}
+            priority
+            className="relative aspect-square w-full rounded-[2rem] object-cover shadow-xl"
+          />
           <div className="absolute -bottom-5 -left-5 rounded-2xl border border-border bg-card px-5 py-4 shadow-lg">
-            <p className="font-display text-3xl font-semibold text-primary">4.00</p>
+            <p className="font-display text-3xl font-semibold text-primary">3.93</p>
             <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-              Second Year CGPA
+              Third Year CGPA
             </p>
           </div>
         </Reveal>
